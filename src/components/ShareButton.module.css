@@ -1,0 +1,48 @@
+.wrap {
+  position: relative;
+  display: inline-block;
+}
+.btn {
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 20px;
+  font-size: 15px;
+  border: 1px solid rgba(24, 34, 28, 0.3);
+  color: var(--forest);
+  background: transparent;
+}
+.btn:hover,
+.btn[aria-expanded="true"] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--offwhite);
+}
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  min-width: 180px;
+  display: grid;
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(24, 34, 28, 0.16), 0 0 0 1px rgba(24, 34, 28, 0.08);
+}
+.menu a,
+.menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--forest);
+}
+.menu a:hover,
+.menu button:hover,
+.menu a:focus-visible,
+.menu button:focus-visible {
+  background: var(--sand);
+}

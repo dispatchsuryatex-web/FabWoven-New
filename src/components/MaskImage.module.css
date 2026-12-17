@@ -1,0 +1,28 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--sand);
+  width: 100%;
+}
+.inner,
+.innerParallax {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+.innerParallax {
+  top: -9%;
+  bottom: -9%;
+}
+.img {
+  object-fit: cover;
+}
+.contain {
+  background: var(--sand);
+}
+.contain .img {
+  object-fit: contain;
+  padding: 10%;
+}

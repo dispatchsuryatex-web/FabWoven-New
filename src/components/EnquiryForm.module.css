@@ -1,0 +1,206 @@
+.section {
+  background: var(--forest);
+  color: var(--offwhite);
+  padding-block: clamp(80px, 10vw, 150px);
+  scroll-margin-top: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: clamp(40px, 6vw, 110px);
+  align-items: start;
+}
+.intro {
+  position: sticky;
+  top: 110px;
+}
+.kicker {
+  color: var(--beige);
+}
+.title {
+  font-size: clamp(48px, 7vw, 120px);
+  margin: 12px 0 clamp(20px, 2.4vw, 32px);
+}
+.lead {
+  max-width: 40ch;
+  font-size: clamp(17px, 1.4vw, 20px);
+  color: rgba(244, 241, 234, 0.85);
+}
+.privacy {
+  margin-top: 18px;
+  max-width: 40ch;
+  font-size: 14px;
+  color: rgba(244, 241, 234, 0.6);
+}
+
+/* Form */
+.form {
+  display: grid;
+  gap: 22px;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+}
+.field > span,
+.group legend {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(244, 241, 234, 0.9);
+}
+.field b,
+.group b {
+  color: var(--beige);
+  font-weight: 600;
+}
+.group legend i {
+  font-style: normal;
+  font-weight: 400;
+  color: rgba(244, 241, 234, 0.55);
+  margin-left: 6px;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(244, 241, 234, 0.22);
+  background: rgba(244, 241, 234, 0.06);
+  color: var(--offwhite);
+  font: inherit;
+  font-size: 16px;
+  color-scheme: dark;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+.field input::placeholder {
+  color: rgba(244, 241, 234, 0.35);
+}
+.field input:hover,
+.field textarea:hover {
+  border-color: rgba(244, 241, 234, 0.4);
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--beige);
+  background: rgba(244, 241, 234, 0.1);
+}
+.field input[aria-invalid="true"] {
+  border-color: #f0a89a;
+}
+
+/* Choice chips: radios and checkboxes styled as pills. */
+.group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.group legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  position: relative;
+}
+.chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244, 241, 234, 0.28);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.chip input[type="checkbox"] + span::before {
+  content: "+";
+  font-weight: 600;
+  width: 1ch;
+  text-align: center;
+}
+.chip input[type="checkbox"]:checked + span::before {
+  content: "✓";
+}
+.chip input:hover + span {
+  border-color: rgba(244, 241, 234, 0.6);
+}
+.chip input:checked + span {
+  background: var(--offwhite);
+  border-color: var(--offwhite);
+  color: var(--forest);
+}
+.chip input:focus-visible + span {
+  outline: 2px solid var(--beige);
+  outline-offset: 3px;
+}
+
+.error {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #f0a89a;
+}
+.group .error {
+  margin-top: 10px;
+}
+
+.actions {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  margin-top: 6px;
+}
+.send {
+  min-height: 56px;
+  padding: 0 32px;
+  font-size: 17px;
+}
+.sent {
+  font-size: 15px;
+  color: rgba(244, 241, 234, 0.8);
+}
+.sent a {
+  text-decoration: underline;
+}
+
+@media (max-width: 899px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intro {
+    position: static;
+  }
+}
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .send {
+    width: 100%;
+  }
+}

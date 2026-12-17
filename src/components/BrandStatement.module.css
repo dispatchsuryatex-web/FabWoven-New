@@ -1,0 +1,22 @@
+.section {
+  overflow: hidden;
+  background: var(--offwhite);
+  padding-block: clamp(72px, 10vw, 160px);
+}
+.row {
+  display: flex;
+  gap: 0.35em;
+  width: max-content;
+  white-space: nowrap;
+}
+.word {
+  font-size: clamp(72px, 15vw, 260px);
+  color: var(--forest);
+}
+.row:nth-child(2) .word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--forest);
+}
+.row:nth-child(2) .word :global(.fw-dot) {
+  -webkit-text-stroke: 0;
+}

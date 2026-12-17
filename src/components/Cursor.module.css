@@ -1,0 +1,29 @@
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 900;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--offwhite);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.2;
+  transition: opacity 0.25s var(--ease), scale 0.4s var(--ease);
+}
+.cursor[data-on="1"] {
+  opacity: 1;
+  scale: 1;
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

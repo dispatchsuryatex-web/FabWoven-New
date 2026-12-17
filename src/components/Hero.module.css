@@ -1,0 +1,115 @@
+.hero {
+  position: relative;
+  background: var(--offwhite);
+}
+.stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Headline sits above the tape band, the line below it: the band runs
+   through the vertical centre of the screen. */
+.top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(50% + clamp(70px, 11vh, 120px));
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--pad);
+  text-align: center;
+}
+.h1 {
+  font-size: clamp(30px, 3.6vw, 60px);
+  line-height: 1.08;
+  color: var(--forest-deep);
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.sub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  top: calc(50% + clamp(80px, 13vh, 140px));
+  width: min(30ch, calc(100% - 2 * var(--pad)));
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(18px, 1.6vw, 26px);
+  line-height: 1.3;
+  color: rgba(24, 34, 28, 0.72);
+}
+/* SAVE / PLANET / EARTH, set large and quiet in the bottom-right corner. */
+.save {
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(28px, 6vh, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(30px, 4.2vw, 68px);
+  line-height: 1.02;
+  letter-spacing: 0.04em;
+  text-align: right;
+  color: var(--beige);
+  pointer-events: none;
+}
+.save :global(.fw-line) {
+  display: block;
+}
+.sprig {
+  position: absolute;
+  width: 1.55em;
+  height: auto;
+  right: 24%;
+  top: 4%;
+  z-index: 1;
+}
+.cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+.cue i {
+  width: 1.5px;
+  height: 40px;
+  background: linear-gradient(var(--forest) 50%, transparent 50%);
+  background-size: 100% 200%;
+  animation: cue 1.8s var(--ease) infinite;
+}
+@keyframes cue {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 0 -100%;
+  }
+}
+@media (max-width: 560px) {
+  .save {
+    font-size: 26px;
+    bottom: 24px;
+  }
+}

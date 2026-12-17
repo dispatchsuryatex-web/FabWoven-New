@@ -1,0 +1,80 @@
+.section {
+  background: var(--sand);
+  padding-block: clamp(96px, 12vw, 200px);
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+.left {
+  flex: 1 1 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.title {
+  font-size: clamp(48px, 8.6vw, 150px);
+  color: var(--forest);
+  max-width: 11ch;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1.5px solid var(--forest);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--forest);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+.chip:hover {
+  background: var(--forest);
+  color: var(--offwhite);
+}
+.contact {
+  font-size: 15px;
+  color: rgba(24, 34, 28, 0.7);
+}
+.right {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: clamp(200px, 22vw, 320px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--offwhite);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  padding: 24px;
+  transition: background 0.5s var(--ease);
+}
+.bubble:hover {
+  background: var(--moss);
+}
+.bubble i {
+  font-style: normal;
+  font-size: 1.6em;
+}

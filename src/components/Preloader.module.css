@@ -1,0 +1,65 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--forest);
+  color: var(--offwhite);
+  display: grid;
+  place-items: center;
+}
+.content {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 26px);
+}
+.mark {
+  display: inline-flex;
+  color: var(--beige);
+  font-size: clamp(40px, 8vw, 104px);
+}
+.word {
+  display: inline-flex;
+  align-items: flex-end;
+  font-size: clamp(40px, 8vw, 104px);
+  line-height: 1;
+}
+.clip {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+}
+.char {
+  display: inline-block;
+}
+/* The real logo, scaled with the word's font size. */
+.markSvg {
+  width: 1.3em;
+  height: 1.3em;
+}
+.letter {
+  display: block;
+  width: auto;
+  height: 0.72em;
+}
+.count {
+  position: absolute;
+  left: var(--pad);
+  bottom: var(--pad);
+  font-family: var(--font-display);
+  font-size: clamp(48px, 10vw, 140px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--beige);
+  font-variant-numeric: tabular-nums;
+}
+.count small {
+  font-size: 0.35em;
+  margin-left: 4px;
+  vertical-align: top;
+}
+
+/* Already seen this visit (set by an inline script before paint). */
+:global(html.fw-seen) .root {
+  display: none;
+}
